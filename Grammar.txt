@@ -1,0 +1,10 @@
+G = BODY'$'
+BODY = '{'OP'}
+OP = {ASS|IF};
+IF = "если"'('E')'OP
+ASS = V'='E
+E = T{[+-]T}*
+T = P{[*/]P}*
+P = '('E')'|V|N
+N = number
+V = variable

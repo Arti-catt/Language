@@ -1,0 +1,11 @@
+' \t\n' -> skip
+"//" -> skip  do \n
+
+0-9 -> number
++ -> op +
+- -> if [p + 1] number -> number
+    else op -
+* -> op *
+/ -> op /
+
+() -> brackets
