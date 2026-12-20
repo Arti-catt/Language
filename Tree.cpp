@@ -128,7 +128,7 @@ void TreeCopyInit(Forest *tree, Forest *second_tree)
     second_tree->size = tree->size;
 }
 
-Node *NewNode(Forest *tree, NType type, NValue value, Node *left, Node *right)
+Node *NewNode(NType type, NValue value, Node *left, Node *right)
 {
     Node *node = (Node *) calloc(1, sizeof(Node));
     GONDON(node)
@@ -141,7 +141,6 @@ Node *NewNode(Forest *tree, NType type, NValue value, Node *left, Node *right)
         node->left->parent = node;
     if (right)
         node->right->parent = node;
-    tree->size++;
 
     return node;
 }
@@ -162,53 +161,53 @@ void DeleteNode(Forest *tree, Node *node)
     // if (tree->root) Dump(tree, tree->root, AFTER LOCAL_ARGS);
 }
 
-Node *CopyBranch(Forest *tree, Node *node)
-{
-    GONDON(tree)
-    if (node == NULL)
-        return NULL;
-    Node *left  = CopyBranch(tree, node->left);
-    Node *right = CopyBranch(tree, node->right);
-    return NewNode(tree, node->type, node->value, left, right);
-}
+// Node *CopyBranch(Forest *tree, Node *node)
+// {
+    // GONDON(tree)
+    // if (node == NULL)
+        // return NULL;
+    // Node *left  = CopyBranch(tree, node->left);
+    // Node *right = CopyBranch(tree, node->right);
+    // return NewNode(tree, node->type, node->value, left, right);
+// }
 
-void TreePrint(Forest *tree, const Node *node, FILE *file_out)
-{
-    GONDON(tree)
-    GONDON(node)
-    if (tree->err)
-        return;
+// void TreePrint(Forest *tree, const Node *node, FILE *file_out)
+// {
+    // GONDON(tree)
+    // GONDON(node)
+    // if (tree->err)
+        // return;
+// 
+    // TREE_VERIFY(BEFORE)
+    // TreeRecPrint(tree, node, file_out);
+    // fprintf(file_out, "\n");
+    // TREE_VERIFY(AFTER)
+// }
 
-    TREE_VERIFY(BEFORE)
-    TreeRecPrint(tree, node, file_out);
-    fprintf(file_out, "\n");
-    TREE_VERIFY(AFTER)
-}
-
-void TreeRecPrint(Forest *tree, const Node *node, FILE *file_out)
-{
-    GONDON(tree)
-    GONDON(file_out)
-    GONDON(node)
-
-    switch(node->type) {
-        case OP:  fprintf(file_out, "(%d", node->value.op);      break; // TODO: think about
-        case NUM: fprintf(file_out, "(%lg", node->value.number); break;
-        case VAR: fprintf(file_out, "(%s", node->value.var);     break;
-        default:  tree->err += FATAL_ERR;                       return;
-    }
-    if (node->left)
-        TreeRecPrint(tree, node->left, file_out);
-    else
-        fprintf(file_out, " # ");
-
-    if (node->right)
-        TreeRecPrint(tree, node->right, file_out);
-    else
-        fprintf(file_out, " # ");
-
-    fprintf(file_out, ")");
-}
+// void TreeRecPrint(Forest *tree, const Node *node, FILE *file_out)
+// {
+    // GONDON(tree)
+    // GONDON(file_out)
+    // GONDON(node)
+// 
+    // switch(node->type) {
+        // case OP:  fprintf(file_out, "(%d", node->value.op);      break; // TODO: think about
+        // case NUM: fprintf(file_out, "(%lg", node->value.number); break;
+        // case VAR: fprintf(file_out, "(%s", node->value.var);     break;
+        // default:  tree->err += FATAL_ERR;                       return;
+    // }
+    // if (node->left)
+        // TreeRecPrint(tree, node->left, file_out);
+    // else
+        // fprintf(file_out, " # ");
+// 
+    // if (node->right)
+        // TreeRecPrint(tree, node->right, file_out);
+    // else
+        // fprintf(file_out, " # ");
+// 
+    // fprintf(file_out, ")");
+// }
 
 void TreeDestroy(Forest *tree)
 {
@@ -307,7 +306,7 @@ void Dump(Forest *tree, Node *node, int mode LOCAL_PARS)     // Work with HTML f
         "<span style=\"font-weight: bold;\">__GRAPHIC_DUMP__</span>\n"
         "</pre>"
         "</p>\n"
-        "<div style=\"text-align: center;\"><img src=\"/home/solo/Documents/GitHub/Differenciator/%s/%s\"></div>\n\n",
+        "<div style=\"text-align: center;\"><img src=\"/home/solo/Documents/GitHub/Language/%s/%s\"></div>\n\n",
         FOLDER_NAME, tree->picture_name
     );
     fclose(dump_file);
@@ -360,24 +359,21 @@ void WriteGeneralPart(FILE *graph_file)
     fprintf(graph_file, "\n");
 }
 
-const char *OpToStr(Node *node)
-{
-    GONDON(node)
-    if (node->type != BRACKETS) {
-        switch (node->value.op) {
-            case OP_ADD: return "ADD";
-            case OP_SUB: return "SUB";
-            case OP_MUL: return "MUL";
-            case OP_DIV: return "DIV";
-            default:     return NULL;
-        }
-    }
-    switch (node->value.side) {
-        case LEFT:  return "\"(\"";
-        case RIGHT: return "\")\"";
-        default:    return NULL;
-    }
-}
+// const char *OpToStr(Node *node)
+// {
+//     GONDON(node)
+//     switch (node->type) {
+//         case IF: return "IF";
+//         case LBRACK: return "Left(";
+//         case RBRACK: return "Right)";
+//         case EQUAL: return "EQUAL";
+//         case OP_ADD: return "ADD";
+//         case OP_SUB: return "SUB";
+//         case OP_MUL: return "MUL";
+//         case OP_DIV: return "DIV";
+//         default:     return NULL;
+//     }
+// }
 
 void NodePrintGrViz(Forest *tree, Node *node, FILE *graph_file)
 {
@@ -386,20 +382,18 @@ void NodePrintGrViz(Forest *tree, Node *node, FILE *graph_file)
     fprintf(graph_file, "\tnode_%p ", node);
 
     switch (node->type) {
-        case OP:
-            fprintf(graph_file, "[fillcolor = orchid; label = \"%s\"];", OpToStr(node));
-            break;
         case NUM:
             fprintf(graph_file, "[fillcolor = darkorange; label = \"%lg\"];", node->value.number);
             break;
+        case OP:
+            fprintf(graph_file, "[fillcolor = orchid; label = \"%s\"];", node->value.name);
+            break;
         case VAR:
-            fprintf(graph_file, "[fillcolor = turquoise; label = \"%s\"];", node->value.var);
+            fprintf(graph_file, "[fillcolor = turquoise; label = \"%s\"];", node->value.name);
             break;
-        case BRACKETS:
-            fprintf(graph_file, "[fillcolor = crimson; label = \"%s\"];", OpToStr(node));
+        default: 
+            fprintf(graph_file, "[fillcolor = white; label = \"%s\"];", node->value.name);
             break;
-        default:
-            return;        
     }
     // fprintf(graph_file, " | {%s | %s}}\"];\n",
             // (node->left) ? "left" : "(nil)", (node->right) ? "right" : "(nil)");

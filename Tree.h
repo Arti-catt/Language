@@ -40,23 +40,23 @@ enum NType {
     OP,
     NUM,
     VAR,
-    BRACKETS,
-};
-
-static const int number_of_unar = 5;
-
-enum OpType {
+    IF,
+    ELSE,
+    LBRACK,
+    RBRACK,
+    LBODY,
+    RBODY,
+    EQUAL,
     OP_ADD,
     OP_SUB,
     OP_MUL,
     OP_DIV,
+    END,
 };
 
 union NValue {
-    const char *var;
+    const char *name;
     double number;
-    OpType op;
-    Side side;
 };
 
 struct Node {
@@ -81,7 +81,7 @@ struct Forest {
 void TreeInit(Forest *tree);
 void TreeCopyInit(Forest *tree, Forest *second_tree);
 
-Node *NewNode(Forest *tree, NType type, NValue value, Node *left, Node *right);
+Node *NewNode(NType type, NValue value, Node *left, Node *right);
 
 void Link(int mode, Forest *tree, Node *parent, Node *node);
 void DeleteNode(Forest *tree, Node *node);

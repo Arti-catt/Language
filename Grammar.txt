@@ -1,10 +1,11 @@
-G = BODY'$'
-BODY = '{'OP'}
-OP = {ASS|IF};
-IF = "если"'('E')'OP
-ASS = V'='E
-E = T{[+-]T}*
-T = P{[*/]P}*
+G = OP'END'
+OP = {IF|ASS}*
+BLOCK = '{'OP'}'
+IF = "IF"'('E')'BLOCK {"ELSE" IF} ["ELSE" BLOCK]
+ASS = V'='E,
+    
+E = T{[+-]T}* NOTE   
+T = P{[*/]P}* 
 P = '('E')'|V|N
 N = number
 V = variable
