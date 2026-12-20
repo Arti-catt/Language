@@ -1,11 +1,14 @@
-G = OP'END'
-OP = {IF|ASS}*
+G = OP
+OP = {IF|ASS|GET}*'END'
 BLOCK = '{'OP'}'
 IF = "IF"'('E')'BLOCK {"ELSE" IF} ["ELSE" BLOCK]
 ASS = V'='E,
-    
-E = T{[+-]T}* NOTE   
-T = P{[*/]P}* 
+GET = 'get'V,
+
+E = T{[+-]T}* NOTE
+T = Q{[*/]Q}*
+Q = SQRT|P
+SQRT = "sqrt"'('E')'
 P = '('E')'|V|N
 N = number
 V = variable

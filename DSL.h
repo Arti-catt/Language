@@ -14,26 +14,28 @@
 #define _EQUAL(left, right) NewNode(EQUAL, (NValue) {.name = "EQUAL"}, left, right)
 #define _IF(left, right) NewNode(IF, (NValue) {.name = "IF"}, left, right)
 #define _ELSE(left, right) NewNode(ELSE, (NValue) {.name = "ELSE"}, left, right)
+#define _GET(left, right) NewNode(GET, (NValue) {.name = "GET"}, left, right)
+#define _SQR(left, right) NewNode(SQR, (NValue) {.name = "SQRT"}, left, right)
 #define _END(left, right) NewNode(END, (NValue) {.name = "END"}, left, right)
 
-#define _DL Diff(tree, node->left)
-#define _DR Diff(tree, node->right)
-#define _CL CopyBranch(tree, node->left)
-#define _CR CopyBranch(tree, node->right)
-#define _CT(node) CopyBranch(tree, node)
-
-#define _ISNUM(node) (node->type == NUM)
-#define _ISVAR(node) (node && node->type == VAR)
-#define _ISOP(node)  (node->type == OP)
-
-#define _ISADD(node) (node->type == OP_ADD)
-#define _ISSUB(node) (node->type == OP_SUB)
-#define _ISMUL(node) (node->type == OP_MUL)
-#define _ISDIV(node) (node->type == OP_DIV)
-
-#define _ISZERO(node) (node->type == NUM && GetCmpSign(node->value.number, 0) == 0)
-#define _ISONE(node) (node->type == NUM && GetCmpSign(node->value.number, 1) == 0)
-
+// #define _DL Diff(tree, node->left)
+// #define _DR Diff(tree, node->right)
+// #define _CL CopyBranch(tree, node->left)
+// #define _CR CopyBranch(tree, node->right)
+// #define _CT(node) CopyBranch(tree, node)
+// 
+// #define _ISNUM(node) (node->type == NUM)
+// #define _ISVAR(node) (node && node->type == VAR)
+// #define _ISOP(node)  (node->type == OP)
+// 
+// #define _ISADD(node) (node->type == OP_ADD)
+// #define _ISSUB(node) (node->type == OP_SUB)
+// #define _ISMUL(node) (node->type == OP_MUL)
+// #define _ISDIV(node) (node->type == OP_DIV)
+// 
+// #define _ISZERO(node) (node->type == NUM && GetCmpSign(node->value.number, 0) == 0)
+// #define _ISONE(node) (node->type == NUM && GetCmpSign(node->value.number, 1) == 0)
+// 
 #define _STATE(ind, temp) (data->p[ind] == temp)
 #define _ISDIG(ind) isdigit(data->p[ind])
 
@@ -52,4 +54,7 @@
 #define _ISLEXEQUAL (data->lex_list[data->lex_p]->type == EQUAL)
 #define _ISLEXOP (data->lex_list[data->lex_p]->type == OP)
 #define _ISLEXEND (data->lex_list[data->lex_p]->type == END)
+#define _ISLEXGET (data->lex_list[data->lex_p]->type == GET)
+#define _ISLEXSQR (data->lex_list[data->lex_p]->type == SQR)
+
 

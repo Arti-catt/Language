@@ -4,6 +4,7 @@
     #include "Tree.h"
 #endif
 #include "Parser.h"
+#include "BackEnd.h"
 
 void DumpingFlex(Flex *data);
 
@@ -16,6 +17,7 @@ int main()
     TreeInit(&tree);
     RecursiveSpusk(&tree, &data);
     Dump(&tree, tree.root, BASE LOCAL_ARGS);
+    BackEnding(&tree, tree.root);
     return 0;
 }
 
@@ -32,6 +34,7 @@ void DumpingFlex(Flex *data)
             case NUM: printf("%lg", data->lex_list[i]->value.number); break;
             case VAR: printf("%s", data->lex_list[i]->value.name); break;
             case IF: printf("%s", data->lex_list[i]->value.name); break;
+            case GET: printf("%s", data->lex_list[i]->value.name); break;
             case ELSE: printf("%s", data->lex_list[i]->value.name); break;
             case LBRACK: printf("%s", data->lex_list[i]->value.name); break;
             case RBRACK: printf("%s", data->lex_list[i]->value.name); break;
@@ -39,6 +42,7 @@ void DumpingFlex(Flex *data)
             case OP:    printf("%s", data->lex_list[i]->value.name); break;
             case LBODY: printf("%s", data->lex_list[i]->value.name); break;
             case RBODY: printf("%s", data->lex_list[i]->value.name); break;
+            case SQR: printf("%s", data->lex_list[i]->value.name); break;
             case END: printf("%s", data->lex_list[i]->value.name); break;
             default: printf("ERR2");
         }

@@ -1,0 +1,11 @@
+get a,
+get b,
+get c,
+if (a) {
+    if (b) {
+        if (c) {
+            d = sqrt(4 * a * c - b),
+            
+        }
+    }
+}

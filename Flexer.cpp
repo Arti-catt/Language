@@ -29,7 +29,7 @@ struct Flex {
 };
 
 const size_t LEX_LIMIT = 100;   // Ограничение на количество лексем
-const size_t literal_size = 100; // Длина лексемы предел
+const size_t literal_size = 100; // Длина лексемы, предел
 
 // NOTE тут все функции
 
@@ -60,11 +60,13 @@ void CreateKeyWords(Flex *data)
     static Key list[] = {
         {"if", IF},
         {"else", ELSE},
+        {"get", GET},
+        {"sqrt", SQR}
     };
     data->key_list = list;
     data->key_list_size = sizeof(list) / sizeof(list[0]);
 }
-
+// NOTE Flexer
 void Flexer(Flex *data)
 {
     ReadFile(FILE_IN_NAME, data);
@@ -235,6 +237,8 @@ void AddKey(Flex *data, int type)
     switch (type) {
         case IF: data->lex_list[data->lex_p++] = _IF(NULL, NULL); break;
         case ELSE: data->lex_list[data->lex_p++] = _ELSE(NULL, NULL); break;
+        case GET: data->lex_list[data->lex_p++] = _GET(NULL, NULL); break;
+        case SQR: data->lex_list[data->lex_p++] = _SQR(NULL, NULL); break;
         default: GONDON(false)
     }
 }    

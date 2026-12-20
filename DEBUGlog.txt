@@ -1,0 +1,184 @@
+Stack_Verify protocol:
+File: Processor.cpp:83, Function: _StackInit_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:121, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:303, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:303, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:316, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:121, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:332, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:332, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:333, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:333, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:333, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:121, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:258, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:258, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:259, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:259, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:316, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:121, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:332, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:332, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:333, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:333, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:333, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:121, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:258, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:258, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:259, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:259, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:121, Function: _StackPush_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:303, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:303, Function: _StackPop_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+Stack_Verify protocol:
+File: Processor.cpp:96, Function: _StackDestroy_
+Stack_Verify didn't detect errors
+Stack_Verify completed.
+
+~~~~~~~~~~~~~~~~~~~~DEBUG~~~~~~~~~~~~~~~~~~~~
+LEFT (struct) CANARY  = 854961
+RIGHT (struct) CANARY = 854961
+LEFT STK_CANARY = 3.94455e+09
+LEFT STK_CANARY = 3.94455e+09
+
+Struct Stack_t<0x63b77f4212a8> {
+LEFT CANARY = 854961; 
+Stack<0x63b77f4212a0>; 
+Stack<0x63b77f4212a8>; 
+capacity = 2; 
+size = 0; 
+RIGHT CANARY = 854961; 
+}
+STACK HAVE NO MORE 0 ELEMENTS
+Print Stack:
+--------------------
+*LEFT STK_CANARY* = 3.94455e+09 
+   [0]	-777
+   [1]	-777
+*RIGHT STK_CANARY* = 3.94455e+09 
+--------------------
+End of print.
+~~~~~~~~~~~~~~~~~~~~~END~~~~~~~~~~~~~~~~~~~~~

@@ -8,13 +8,6 @@
 #define LOCAL_PARS , const char *function, const char *file, int line
 #define LOCAL_ARGS , __FUNCTION__, __FILE__, __LINE__
 
-#define GONDON(condition)                                                               \
-    if (!(condition)) {                                                                 \
-        fprintf(stderr, "Function: %s, file: %s:%d\nGONDON %sHELP%s YOU\n",             \
-            __FUNCTION__, __FILE__, __LINE__, RED, RES);                                \
-        abort();                                                                        \
-    }
-
 const int _len_command_ = 100;
 const int _word_len_    = 100;
 static size_t count_pict = 0;
@@ -52,6 +45,8 @@ enum NType {
     OP_MUL,
     OP_DIV,
     END,
+    GET,
+    SQR,
 };
 
 union NValue {
