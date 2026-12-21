@@ -307,7 +307,8 @@ void ReadLBL(Assem *buffon, Trans *context)
 
     Scan assist = {};
     // printf("BEFORE: %s\n", context->cmdword);
-    assist.check_scan = sscanf(context->cmdword, ":%s%n", context->cmdword, &assist.nFields);
+    const char *save = context->cmdword;
+    assist.check_scan = sscanf(save, ":%s%n", context->cmdword, &assist.nFields);
     SCAN_CHECK
     // printf("AFTER: %s\n", context->cmdword);
 
@@ -444,6 +445,23 @@ void AddReg(Assem *buffon, Trans *context)      // TODO: hash for registers or A
         ADD_COMMAND(DX)
         return;
     }
+    if (strcmp(context->cmdword, "ex") == 0) {
+        ADD_COMMAND(EX)
+        return;
+    }
+    if (strcmp(context->cmdword, "fx") == 0) {
+        ADD_COMMAND(FX)
+        return;
+    }
+    if (strcmp(context->cmdword, "gx") == 0) {
+        ADD_COMMAND(GX)
+        return;
+    }
+    if (strcmp(context->cmdword, "hx") == 0) {
+        ADD_COMMAND(HX)
+        return;
+    }
+    printf("%s\n", context->cmdword);
     ERRTEXT("NO VALID NAME OF REGISTER <%s>\n", context->cmdword);
     context->err = NON_COMMAND;
 }

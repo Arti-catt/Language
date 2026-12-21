@@ -1,11 +1,15 @@
 G = OP
-OP = {IF|ASS|GET}*'END'
+OP = {IF|ASS|GET|OUT|WHILE}*'END'
 BLOCK = '{'OP'}'
-IF = "IF"'('E')'BLOCK {"ELSE" IF} ["ELSE" BLOCK]
+// NOTE Операторы
+IF = "IF"'(COMP)'BLOCK {"ELSE" IF} ["ELSE" BLOCK]
+WHILE = "WHILE"(COMP)BLOCK
 ASS = V'='E,
 GET = 'get'V,
-
-E = T{[+-]T}* NOTE
+OUT = "OUT"E,
+// NOTE Выражения
+COMP = E{[><]E}*
+E = T{[+-]T}*
 T = Q{[*/]Q}*
 Q = SQRT|P
 SQRT = "sqrt"'('E')'

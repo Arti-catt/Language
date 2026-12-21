@@ -3,26 +3,417 @@ digraph G {
 	node [bos = rounded, color = darkred, style = filled, fillcolor = darkorange];
 	edge [penwidth = 2];
 
-	node_0x63c880541020 [fillcolor = orchid; label = "OP"];	node_0x63c880540ff0 [fillcolor = white; label = "GET"];	node_0x63c880541020 -> node_0x63c880540ff0 [color = green];
+	node_0x58473c0446d0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0428f0 [fillcolor = white; label = "GET"];
+	node_0x58473c0446d0 -> node_0x58473c0428f0 [color = green];
 
-	node_0x63c880540ff0 [fillcolor = white; label = "GET"];	node_0x63c880540fc0 [fillcolor = turquoise; label = "a"];	node_0x63c880540ff0 -> node_0x63c880540fc0 [color = green];
+	node_0x58473c0428f0 [fillcolor = white; label = "GET"];
+	node_0x58473c0428a0 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c0428f0 -> node_0x58473c0428a0 [color = green];
 
-	node_0x63c880540fc0 [fillcolor = turquoise; label = "a"];	node_0x63c8805411a0 [fillcolor = orchid; label = "OP"];	node_0x63c880541020 -> node_0x63c8805411a0 [color = green];
+	node_0x58473c0428a0 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c044680 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0446d0 -> node_0x58473c044680 [color = green];
 
-	node_0x63c8805411a0 [fillcolor = orchid; label = "OP"];	node_0x63c880541170 [fillcolor = white; label = "EQUAL"];	node_0x63c8805411a0 -> node_0x63c880541170 [color = green];
+	node_0x58473c044680 [fillcolor = orchid; label = "OP"];
+	node_0x58473c042990 [fillcolor = white; label = "GET"];
+	node_0x58473c044680 -> node_0x58473c042990 [color = green];
 
-	node_0x63c880541170 [fillcolor = white; label = "EQUAL"];	node_0x63c880541050 [fillcolor = turquoise; label = "a"];	node_0x63c880541170 -> node_0x63c880541050 [color = green];
+	node_0x58473c042990 [fillcolor = white; label = "GET"];
+	node_0x58473c042940 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c042990 -> node_0x58473c042940 [color = green];
 
-	node_0x63c880541050 [fillcolor = turquoise; label = "a"];	node_0x63c880541140 [fillcolor = white; label = "SQRT"];	node_0x63c880541170 -> node_0x63c880541140 [color = green];
+	node_0x58473c042940 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c044630 [fillcolor = orchid; label = "OP"];
+	node_0x58473c044680 -> node_0x58473c044630 [color = green];
 
-	node_0x63c880541140 [fillcolor = white; label = "SQRT"];	node_0x63c880541110 [fillcolor = white; label = "ADD"];	node_0x63c880541140 -> node_0x63c880541110 [color = green];
+	node_0x58473c044630 [fillcolor = orchid; label = "OP"];
+	node_0x58473c042a30 [fillcolor = white; label = "GET"];
+	node_0x58473c044630 -> node_0x58473c042a30 [color = green];
 
-	node_0x63c880541110 [fillcolor = white; label = "ADD"];	node_0x63c8805410b0 [fillcolor = white; label = "SQRT"];	node_0x63c880541110 -> node_0x63c8805410b0 [color = green];
+	node_0x58473c042a30 [fillcolor = white; label = "GET"];
+	node_0x58473c0429e0 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c042a30 -> node_0x58473c0429e0 [color = green];
 
-	node_0x63c8805410b0 [fillcolor = white; label = "SQRT"];	node_0x63c880541080 [fillcolor = turquoise; label = "a"];	node_0x63c8805410b0 -> node_0x63c880541080 [color = green];
+	node_0x58473c0429e0 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c0445e0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c044630 -> node_0x58473c0445e0 [color = green];
 
-	node_0x63c880541080 [fillcolor = turquoise; label = "a"];	node_0x63c8805410e0 [fillcolor = darkorange; label = "4"];	node_0x63c880541110 -> node_0x63c8805410e0 [color = green];
+	node_0x58473c0445e0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c042d80 [fillcolor = white; label = "EQUAL"];
+	node_0x58473c0445e0 -> node_0x58473c042d80 [color = green];
 
-	node_0x63c8805410e0 [fillcolor = darkorange; label = "4"];	node_0x63c8805411d0 [fillcolor = white; label = "END"];	node_0x63c8805411a0 -> node_0x63c8805411d0 [color = green];
+	node_0x58473c042d80 [fillcolor = white; label = "EQUAL"];
+	node_0x58473c042a80 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c042d80 -> node_0x58473c042a80 [color = green];
 
-	node_0x63c8805411d0 [fillcolor = white; label = "END"];}
+	node_0x58473c042a80 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c042d30 [fillcolor = white; label = "SUB"];
+	node_0x58473c042d80 -> node_0x58473c042d30 [color = green];
+
+	node_0x58473c042d30 [fillcolor = white; label = "SUB"];
+	node_0x58473c042b70 [fillcolor = white; label = "MUL"];
+	node_0x58473c042d30 -> node_0x58473c042b70 [color = green];
+
+	node_0x58473c042b70 [fillcolor = white; label = "MUL"];
+	node_0x58473c042ad0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c042b70 -> node_0x58473c042ad0 [color = green];
+
+	node_0x58473c042ad0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c042b20 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c042b70 -> node_0x58473c042b20 [color = green];
+
+	node_0x58473c042b20 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c042ce0 [fillcolor = white; label = "MUL"];
+	node_0x58473c042d30 -> node_0x58473c042ce0 [color = green];
+
+	node_0x58473c042ce0 [fillcolor = white; label = "MUL"];
+	node_0x58473c042c40 [fillcolor = white; label = "MUL"];
+	node_0x58473c042ce0 -> node_0x58473c042c40 [color = green];
+
+	node_0x58473c042c40 [fillcolor = white; label = "MUL"];
+	node_0x58473c042ba0 [fillcolor = darkorange; label = "4"];
+	node_0x58473c042c40 -> node_0x58473c042ba0 [color = green];
+
+	node_0x58473c042ba0 [fillcolor = darkorange; label = "4"];
+	node_0x58473c042bf0 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c042c40 -> node_0x58473c042bf0 [color = green];
+
+	node_0x58473c042bf0 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c042c90 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c042ce0 -> node_0x58473c042c90 [color = green];
+
+	node_0x58473c042c90 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c044590 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0445e0 -> node_0x58473c044590 [color = green];
+
+	node_0x58473c044590 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0444f0 [fillcolor = white; label = "IF"];
+	node_0x58473c044590 -> node_0x58473c0444f0 [color = green];
+
+	node_0x58473c0444f0 [fillcolor = white; label = "IF"];
+	node_0x58473c042dd0 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c0444f0 -> node_0x58473c042dd0 [color = green];
+
+	node_0x58473c042dd0 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c0444a0 [fillcolor = white; label = "ELSE"];
+	node_0x58473c0444f0 -> node_0x58473c0444a0 [color = green];
+
+	node_0x58473c0444a0 [fillcolor = white; label = "ELSE"];
+	node_0x58473c043df0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0444a0 -> node_0x58473c043df0 [color = green];
+
+	node_0x58473c043df0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043da0 [fillcolor = white; label = "IF"];
+	node_0x58473c043df0 -> node_0x58473c043da0 [color = green];
+
+	node_0x58473c043da0 [fillcolor = white; label = "IF"];
+	node_0x58473c042ea0 [fillcolor = white; label = "GREATER"];
+	node_0x58473c043da0 -> node_0x58473c042ea0 [color = green];
+
+	node_0x58473c042ea0 [fillcolor = white; label = "GREATER"];
+	node_0x58473c042e20 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c042ea0 -> node_0x58473c042e20 [color = green];
+
+	node_0x58473c042e20 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c042e50 [fillcolor = darkorange; label = "0"];
+	node_0x58473c042ea0 -> node_0x58473c042e50 [color = green];
+
+	node_0x58473c042e50 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043d50 [fillcolor = white; label = "ELSE"];
+	node_0x58473c043da0 -> node_0x58473c043d50 [color = green];
+
+	node_0x58473c043d50 [fillcolor = white; label = "ELSE"];
+	node_0x58473c043760 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043d50 -> node_0x58473c043760 [color = green];
+
+	node_0x58473c043760 [fillcolor = orchid; label = "OP"];
+	node_0x58473c042fe0 [fillcolor = white; label = "EQUAL"];
+	node_0x58473c043760 -> node_0x58473c042fe0 [color = green];
+
+	node_0x58473c042fe0 [fillcolor = white; label = "EQUAL"];
+	node_0x58473c042ef0 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c042fe0 -> node_0x58473c042ef0 [color = green];
+
+	node_0x58473c042ef0 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c042f90 [fillcolor = white; label = "SQRT"];
+	node_0x58473c042fe0 -> node_0x58473c042f90 [color = green];
+
+	node_0x58473c042f90 [fillcolor = white; label = "SQRT"];
+	node_0x58473c042f40 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c042f90 -> node_0x58473c042f40 [color = green];
+
+	node_0x58473c042f40 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c043710 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043760 -> node_0x58473c043710 [color = green];
+
+	node_0x58473c043710 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043060 [fillcolor = white; label = "OUT"];
+	node_0x58473c043710 -> node_0x58473c043060 [color = green];
+
+	node_0x58473c043060 [fillcolor = white; label = "OUT"];
+	node_0x58473c043010 [fillcolor = darkorange; label = "2"];
+	node_0x58473c043060 -> node_0x58473c043010 [color = green];
+
+	node_0x58473c043010 [fillcolor = darkorange; label = "2"];
+	node_0x58473c0436c0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043710 -> node_0x58473c0436c0 [color = green];
+
+	node_0x58473c0436c0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043340 [fillcolor = white; label = "OUT"];
+	node_0x58473c0436c0 -> node_0x58473c043340 [color = green];
+
+	node_0x58473c043340 [fillcolor = white; label = "OUT"];
+	node_0x58473c0432f0 [fillcolor = white; label = "DIV"];
+	node_0x58473c043340 -> node_0x58473c0432f0 [color = green];
+
+	node_0x58473c0432f0 [fillcolor = white; label = "DIV"];
+	node_0x58473c0431d0 [fillcolor = white; label = "SUB"];
+	node_0x58473c0432f0 -> node_0x58473c0431d0 [color = green];
+
+	node_0x58473c0431d0 [fillcolor = white; label = "SUB"];
+	node_0x58473c043130 [fillcolor = white; label = "SUB"];
+	node_0x58473c0431d0 -> node_0x58473c043130 [color = green];
+
+	node_0x58473c043130 [fillcolor = white; label = "SUB"];
+	node_0x58473c043090 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043130 -> node_0x58473c043090 [color = green];
+
+	node_0x58473c043090 [fillcolor = darkorange; label = "0"];
+	node_0x58473c0430e0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c043130 -> node_0x58473c0430e0 [color = green];
+
+	node_0x58473c0430e0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c043180 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c0431d0 -> node_0x58473c043180 [color = green];
+
+	node_0x58473c043180 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c0432a0 [fillcolor = white; label = "MUL"];
+	node_0x58473c0432f0 -> node_0x58473c0432a0 [color = green];
+
+	node_0x58473c0432a0 [fillcolor = white; label = "MUL"];
+	node_0x58473c043200 [fillcolor = darkorange; label = "2"];
+	node_0x58473c0432a0 -> node_0x58473c043200 [color = green];
+
+	node_0x58473c043200 [fillcolor = darkorange; label = "2"];
+	node_0x58473c043250 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c0432a0 -> node_0x58473c043250 [color = green];
+
+	node_0x58473c043250 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c043670 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0436c0 -> node_0x58473c043670 [color = green];
+
+	node_0x58473c043670 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043620 [fillcolor = white; label = "OUT"];
+	node_0x58473c043670 -> node_0x58473c043620 [color = green];
+
+	node_0x58473c043620 [fillcolor = white; label = "OUT"];
+	node_0x58473c0435d0 [fillcolor = white; label = "DIV"];
+	node_0x58473c043620 -> node_0x58473c0435d0 [color = green];
+
+	node_0x58473c0435d0 [fillcolor = white; label = "DIV"];
+	node_0x58473c0434b0 [fillcolor = white; label = "ADD"];
+	node_0x58473c0435d0 -> node_0x58473c0434b0 [color = green];
+
+	node_0x58473c0434b0 [fillcolor = white; label = "ADD"];
+	node_0x58473c043410 [fillcolor = white; label = "SUB"];
+	node_0x58473c0434b0 -> node_0x58473c043410 [color = green];
+
+	node_0x58473c043410 [fillcolor = white; label = "SUB"];
+	node_0x58473c043370 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043410 -> node_0x58473c043370 [color = green];
+
+	node_0x58473c043370 [fillcolor = darkorange; label = "0"];
+	node_0x58473c0433c0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c043410 -> node_0x58473c0433c0 [color = green];
+
+	node_0x58473c0433c0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c043460 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c0434b0 -> node_0x58473c043460 [color = green];
+
+	node_0x58473c043460 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c043580 [fillcolor = white; label = "MUL"];
+	node_0x58473c0435d0 -> node_0x58473c043580 [color = green];
+
+	node_0x58473c043580 [fillcolor = white; label = "MUL"];
+	node_0x58473c0434e0 [fillcolor = darkorange; label = "2"];
+	node_0x58473c043580 -> node_0x58473c0434e0 [color = green];
+
+	node_0x58473c0434e0 [fillcolor = darkorange; label = "2"];
+	node_0x58473c043530 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c043580 -> node_0x58473c043530 [color = green];
+
+	node_0x58473c043530 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c043d00 [fillcolor = white; label = "IF"];
+	node_0x58473c043d50 -> node_0x58473c043d00 [color = green];
+
+	node_0x58473c043d00 [fillcolor = white; label = "IF"];
+	node_0x58473c043830 [fillcolor = white; label = "LOWER"];
+	node_0x58473c043d00 -> node_0x58473c043830 [color = green];
+
+	node_0x58473c043830 [fillcolor = white; label = "LOWER"];
+	node_0x58473c0437b0 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c043830 -> node_0x58473c0437b0 [color = green];
+
+	node_0x58473c0437b0 [fillcolor = turquoise; label = "Ошметки"];
+	node_0x58473c0437e0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043830 -> node_0x58473c0437e0 [color = green];
+
+	node_0x58473c0437e0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043cb0 [fillcolor = white; label = "ELSE"];
+	node_0x58473c043d00 -> node_0x58473c043cb0 [color = green];
+
+	node_0x58473c043cb0 [fillcolor = white; label = "ELSE"];
+	node_0x58473c043900 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043cb0 -> node_0x58473c043900 [color = green];
+
+	node_0x58473c043900 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0438b0 [fillcolor = white; label = "OUT"];
+	node_0x58473c043900 -> node_0x58473c0438b0 [color = green];
+
+	node_0x58473c0438b0 [fillcolor = white; label = "OUT"];
+	node_0x58473c043860 [fillcolor = darkorange; label = "0"];
+	node_0x58473c0438b0 -> node_0x58473c043860 [color = green];
+
+	node_0x58473c043860 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043c60 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043cb0 -> node_0x58473c043c60 [color = green];
+
+	node_0x58473c043c60 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043980 [fillcolor = white; label = "OUT"];
+	node_0x58473c043c60 -> node_0x58473c043980 [color = green];
+
+	node_0x58473c043980 [fillcolor = white; label = "OUT"];
+	node_0x58473c043930 [fillcolor = darkorange; label = "1"];
+	node_0x58473c043980 -> node_0x58473c043930 [color = green];
+
+	node_0x58473c043930 [fillcolor = darkorange; label = "1"];
+	node_0x58473c043c10 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043c60 -> node_0x58473c043c10 [color = green];
+
+	node_0x58473c043c10 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043bc0 [fillcolor = white; label = "OUT"];
+	node_0x58473c043c10 -> node_0x58473c043bc0 [color = green];
+
+	node_0x58473c043bc0 [fillcolor = white; label = "OUT"];
+	node_0x58473c043b70 [fillcolor = white; label = "SUB"];
+	node_0x58473c043bc0 -> node_0x58473c043b70 [color = green];
+
+	node_0x58473c043b70 [fillcolor = white; label = "SUB"];
+	node_0x58473c0439b0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043b70 -> node_0x58473c0439b0 [color = green];
+
+	node_0x58473c0439b0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043b20 [fillcolor = white; label = "DIV"];
+	node_0x58473c043b70 -> node_0x58473c043b20 [color = green];
+
+	node_0x58473c043b20 [fillcolor = white; label = "DIV"];
+	node_0x58473c043a00 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c043b20 -> node_0x58473c043a00 [color = green];
+
+	node_0x58473c043a00 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c043ad0 [fillcolor = white; label = "MUL"];
+	node_0x58473c043b20 -> node_0x58473c043ad0 [color = green];
+
+	node_0x58473c043ad0 [fillcolor = white; label = "MUL"];
+	node_0x58473c043a30 [fillcolor = darkorange; label = "2"];
+	node_0x58473c043ad0 -> node_0x58473c043a30 [color = green];
+
+	node_0x58473c043a30 [fillcolor = darkorange; label = "2"];
+	node_0x58473c043a80 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c043ad0 -> node_0x58473c043a80 [color = green];
+
+	node_0x58473c043a80 [fillcolor = turquoise; label = "Бульба1"];
+	node_0x58473c044450 [fillcolor = white; label = "IF"];
+	node_0x58473c0444a0 -> node_0x58473c044450 [color = green];
+
+	node_0x58473c044450 [fillcolor = white; label = "IF"];
+	node_0x58473c043e40 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c044450 -> node_0x58473c043e40 [color = green];
+
+	node_0x58473c043e40 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c044400 [fillcolor = white; label = "ELSE"];
+	node_0x58473c044450 -> node_0x58473c044400 [color = green];
+
+	node_0x58473c044400 [fillcolor = white; label = "ELSE"];
+	node_0x58473c044120 [fillcolor = orchid; label = "OP"];
+	node_0x58473c044400 -> node_0x58473c044120 [color = green];
+
+	node_0x58473c044120 [fillcolor = orchid; label = "OP"];
+	node_0x58473c043ec0 [fillcolor = white; label = "OUT"];
+	node_0x58473c044120 -> node_0x58473c043ec0 [color = green];
+
+	node_0x58473c043ec0 [fillcolor = white; label = "OUT"];
+	node_0x58473c043e70 [fillcolor = darkorange; label = "1"];
+	node_0x58473c043ec0 -> node_0x58473c043e70 [color = green];
+
+	node_0x58473c043e70 [fillcolor = darkorange; label = "1"];
+	node_0x58473c0440d0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c044120 -> node_0x58473c0440d0 [color = green];
+
+	node_0x58473c0440d0 [fillcolor = orchid; label = "OP"];
+	node_0x58473c044080 [fillcolor = white; label = "OUT"];
+	node_0x58473c0440d0 -> node_0x58473c044080 [color = green];
+
+	node_0x58473c044080 [fillcolor = white; label = "OUT"];
+	node_0x58473c044030 [fillcolor = white; label = "DIV"];
+	node_0x58473c044080 -> node_0x58473c044030 [color = green];
+
+	node_0x58473c044030 [fillcolor = white; label = "DIV"];
+	node_0x58473c043f90 [fillcolor = white; label = "SUB"];
+	node_0x58473c044030 -> node_0x58473c043f90 [color = green];
+
+	node_0x58473c043f90 [fillcolor = white; label = "SUB"];
+	node_0x58473c043ef0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043f90 -> node_0x58473c043ef0 [color = green];
+
+	node_0x58473c043ef0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c043f40 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c043f90 -> node_0x58473c043f40 [color = green];
+
+	node_0x58473c043f40 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c043fe0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c044030 -> node_0x58473c043fe0 [color = green];
+
+	node_0x58473c043fe0 [fillcolor = turquoise; label = "Бульба2"];
+	node_0x58473c0443b0 [fillcolor = white; label = "IF"];
+	node_0x58473c044400 -> node_0x58473c0443b0 [color = green];
+
+	node_0x58473c0443b0 [fillcolor = white; label = "IF"];
+	node_0x58473c044170 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c0443b0 -> node_0x58473c044170 [color = green];
+
+	node_0x58473c044170 [fillcolor = turquoise; label = "Бульба3"];
+	node_0x58473c044360 [fillcolor = white; label = "ELSE"];
+	node_0x58473c0443b0 -> node_0x58473c044360 [color = green];
+
+	node_0x58473c044360 [fillcolor = white; label = "ELSE"];
+	node_0x58473c044240 [fillcolor = orchid; label = "OP"];
+	node_0x58473c044360 -> node_0x58473c044240 [color = green];
+
+	node_0x58473c044240 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0441f0 [fillcolor = white; label = "OUT"];
+	node_0x58473c044240 -> node_0x58473c0441f0 [color = green];
+
+	node_0x58473c0441f0 [fillcolor = white; label = "OUT"];
+	node_0x58473c0441a0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c0441f0 -> node_0x58473c0441a0 [color = green];
+
+	node_0x58473c0441a0 [fillcolor = darkorange; label = "0"];
+	node_0x58473c044310 [fillcolor = orchid; label = "OP"];
+	node_0x58473c044360 -> node_0x58473c044310 [color = green];
+
+	node_0x58473c044310 [fillcolor = orchid; label = "OP"];
+	node_0x58473c0442c0 [fillcolor = white; label = "OUT"];
+	node_0x58473c044310 -> node_0x58473c0442c0 [color = green];
+
+	node_0x58473c0442c0 [fillcolor = white; label = "OUT"];
+	node_0x58473c044270 [fillcolor = darkorange; label = "8"];
+	node_0x58473c0442c0 -> node_0x58473c044270 [color = green];
+
+	node_0x58473c044270 [fillcolor = darkorange; label = "8"];
+	node_0x58473c044540 [fillcolor = white; label = "END"];
+	node_0x58473c044590 -> node_0x58473c044540 [color = green];
+
+	node_0x58473c044540 [fillcolor = white; label = "END"];
+}

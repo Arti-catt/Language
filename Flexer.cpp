@@ -2,7 +2,7 @@
 #include "Tree.h"
 #include "DSL.h"
 
-const char *FILE_IN_NAME = "in.txt";
+const char *FILE_IN_NAME = "Quadro.txt";
 
 enum States {
     NON_FINDED = -3,
@@ -28,7 +28,7 @@ struct Flex {
     Key *key_list;
 };
 
-const size_t LEX_LIMIT = 100;   // Ограничение на количество лексем
+const size_t LEX_LIMIT = 1000;   // Ограничение на количество лексем
 const size_t literal_size = 100; // Длина лексемы, предел
 
 // NOTE тут все функции
@@ -45,6 +45,8 @@ void Frac(Flex *data);
 void Add(Flex *data);
 void Minus(Flex *data);
 void Mul(Flex *data);
+void Greater(Flex *data);
+void Lower(Flex *data);
 void LeftBr(Flex *data);
 void RightBr(Flex *data);
 void Op(Flex *data);
@@ -58,10 +60,12 @@ void AddKey(Flex *data, int type);
 void CreateKeyWords(Flex *data)
 {
     static Key list[] = {
-        {"if", IF},
-        {"else", ELSE},
-        {"get", GET},
-        {"sqrt", SQR}
+        {"ежели", IF},
+        {"иначе", ELSE},
+        {"возьми", GET},
+        {"корешок", SQR},
+        {"выкинь", OUTPUT},
+        {"крутим", WHILE},
     };
     data->key_list = list;
     data->key_list_size = sizeof(list) / sizeof(list[0]);
@@ -86,6 +90,8 @@ void Flexer(Flex *data)
             case '+': Add(data);          break;
             case '-': Minus(data);        break;
             case '*': Mul(data);          break;
+            case '>': Greater(data);      break;
+            case '<': Lower(data);        break;
             case '(': LeftBr(data);       break;
             case ')': RightBr(data);      break;
             case ',': Op(data);           break;
@@ -96,6 +102,7 @@ void Flexer(Flex *data)
     }
     if (*data->p == '\0')
         End(data);
+
     data->lex_list_size = data->lex_p;
     data->lex_p = 0;
 }
@@ -156,6 +163,20 @@ void Mul(Flex *data)
     data->p++;
 }
 
+void Greater(Flex *data)
+{
+    GONDON(data)
+    data->lex_list[data->lex_p++] = _GREATER(NULL, NULL);
+    data->p++;
+}
+
+void Lower(Flex *data)
+{
+    GONDON(data)
+    data->lex_list[data->lex_p++] = _LOWER(NULL, NULL);
+    data->p++;
+}
+
 void LeftBr(Flex *data)
 {
     GONDON(data)
@@ -205,7 +226,7 @@ void CheckKeyWord(Flex *data)
     GONDON(word)
 
     int offset = 0;
-    int check = sscanf(data->p, "%[A-Za-z0-9_]%n", word, &offset);
+    int check = sscanf(data->p, "%[^ \t\n(){}<>,;=+*/-]%n", word, &offset);
     if (check == 0)
         SyntaxError(data);
 
@@ -230,8 +251,8 @@ int CheckKey(Flex *data, const char *word)
     }
     return NON_FINDED;
 }
-
-void AddKey(Flex *data, int type)
+// NOTE Key words
+void AddKey(Flex *data, int type) // TODO: delete names of the nodes, only type
 {
     GONDON(data)
     switch (type) {
@@ -239,6 +260,8 @@ void AddKey(Flex *data, int type)
         case ELSE: data->lex_list[data->lex_p++] = _ELSE(NULL, NULL); break;
         case GET: data->lex_list[data->lex_p++] = _GET(NULL, NULL); break;
         case SQR: data->lex_list[data->lex_p++] = _SQR(NULL, NULL); break;
+        case OUTPUT: data->lex_list[data->lex_p++] = _OUTPUT(NULL, NULL); break;
+        case WHILE: data->lex_list[data->lex_p++] = _WHILE(NULL, NULL); break;
         default: GONDON(false)
     }
 }    

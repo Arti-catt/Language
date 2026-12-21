@@ -11,8 +11,11 @@ void CountTree(Forest *tree, Node *node);
 Node *GetG(Forest *tree, Flex *data);
 Node *GetOP(Forest *tree, Flex *data);
 Node *GetIF(Forest *tree, Flex *data);
+Node *GetWHILE(Forest *tree, Flex *data);
+Node *GetCOMP(Forest *tree, Flex *data);
 Node *GetGET(Forest *tree, Flex *data);
-Node *GetASS(Forest *tree, Flex *data); // Выражение вида Петя = 1,
+Node *GetOUT(Forest *tree, Flex *data);
+Node *GetASS(Forest *tree, Flex *data); // Выражение вида: Петя = 1,
 Node *GetBLOCK(Forest *tree, Flex *data);
 Node *GetE(Forest *tree, Flex *data);
 Node *GetT(Forest *tree, Flex *data);
@@ -31,7 +34,7 @@ void RecursiveSpusk(Forest *tree, Flex *data)
 
     tree->root = GetG(tree, data);
     CountTree(tree, tree->root);
-    printf("%zu\n", tree->size);
+    // printf("%zu\n", tree->size);
 }
 
 Node *GetG(Forest *tree, Flex *data)
@@ -39,6 +42,7 @@ Node *GetG(Forest *tree, Flex *data)
     data->lex_p = 0;
     Node *val = GetOP(tree, data);
     GONDON(_ISLEXEND)
+
     if (val == NULL)
         val = _END(NULL, NULL);
     else {
@@ -56,13 +60,18 @@ Node *GetOP(Forest *tree, Flex *data)
     Node *head = NULL;
     Node *tail = NULL;
 
-    while (_ISLEXIF || _ISLEXVAR || _ISLEXGET) {
+    bool go_on = true;
+    while (go_on) {
         Node *val = NULL;
-        switch (data->lex_list[data->lex_p]->type) {
+        switch (TOKEN->type) {
             case IF: val = GetIF(tree, data); break;
+            case WHILE: val = GetWHILE(tree, data); break;
             case VAR: val = GetASS(tree, data); break;
             case GET: val = GetGET(tree, data); break;
-            default: GONDON(false)
+            case OUTPUT: val = GetOUT(tree, data); break;
+            default:
+                go_on = false;
+                continue;
         }
         Node *val2 = _OP(val, NULL);
         if (head == NULL) {
@@ -81,10 +90,12 @@ Node *GetBLOCK(Forest *tree, Flex *data)
 {
     Node *val = NULL;
     if (_ISLEXLBODY) {
-        data->lex_p++;
+        SHIFT;
+
         val = GetOP(tree, data);
         GONDON(_ISLEXRBODY)
-        data->lex_p++;
+        SHIFT;
+
         return val;
     }
     GONDON(false)
@@ -95,23 +106,45 @@ Node *GetIF(Forest *tree, Flex *data)
     Node *cond = NULL;
     Node *body = NULL;
     if(_ISLEXIF) {
-        data->lex_p++;
+        SHIFT;
+
         GONDON(_ISLEXLBRACK)
-        data->lex_p++;
-        cond = GetE(tree, data);
+        SHIFT;
+
+        cond = GetCOMP(tree, data);
         GONDON(_ISLEXRBRACK)
-        data->lex_p++;
+        SHIFT;
+
         body = GetBLOCK(tree, data);
     }
     else
         return NULL;
     if (!_ISLEXELSE)
         return _IF(cond, _ELSE(body, NULL));
-    data->lex_p++;
+    SHIFT;
     if (_ISLEXIF)
         return _IF(cond, _ELSE(body, GetIF(tree, data)));
     return _IF(cond, _ELSE(body, GetBLOCK(tree, data)));
 
+}
+
+Node *GetWHILE(Forest *tree, Flex *data)
+{
+    Node *cond = NULL;
+    Node *body = NULL;
+    if(_ISLEXWHILE) {
+        SHIFT;
+
+        GONDON(_ISLEXLBRACK)
+        SHIFT;
+
+        cond = GetCOMP(tree, data);
+        GONDON(_ISLEXRBRACK)
+        SHIFT;
+
+        body = GetBLOCK(tree, data);
+    }
+    return _WHILE(cond, body);
 }
 
 Node *GetGET(Forest *tree, Flex *data)
@@ -119,40 +152,78 @@ Node *GetGET(Forest *tree, Flex *data)
     GONDON(tree)
     Node *val = NULL;
     if (_ISLEXGET) {
-        data->lex_p++;
+        SHIFT;
+
         if (_ISLEXVAR) {
-            val = _GET(_VAR(data->lex_list[data->lex_p]->value.name), NULL);
-            data->lex_p++;
+            val = _GET(_VAR(TOKEN->value.name), NULL);
+            SHIFT;
         }
         GONDON(_ISLEXOP)
-        data->lex_p++;
+        SHIFT;
+
         return val;
     }
     GONDON(false)
+}
+
+Node *GetOUT(Forest *tree, Flex *data)
+{
+    GONDON(tree)
+    Node *val = NULL;
+    if (_ISLEXOUT) {
+        SHIFT;
+
+        val = GetE(tree, data);
+        GONDON(_ISLEXOP)
+        SHIFT;
+
+        return _OUTPUT(val, NULL);
+    }
+    // GONDON(false)
+    return val;
 }
 
 Node *GetASS(Forest *tree, Flex *data)
 {
     Node *val = NULL;
     if (_ISLEXVAR) {
-        val = _VAR(data->lex_list[data->lex_p]->value.name);
-        data->lex_p++;
+        val = _VAR(TOKEN->value.name);
+        SHIFT;
+
         GONDON(_ISLEXEQUAL)
-        data->lex_p++;
+        SHIFT;
+
         Node *val2 = GetE(tree, data);
         GONDON(_ISLEXOP)
-        data->lex_p++;
+        SHIFT;
+
         return _EQUAL(val, val2);
     }
     return NULL;
 }
 
+Node *GetCOMP(Forest *tree, Flex *data)
+{
+    GONDON(tree)
+    Node *val = GetE(tree, data);
+    while (_ISLEXLOWER || _ISLEXGREATER) {
+
+        int op = TOKEN->type;
+        SHIFT;
+
+        Node *val2 = GetE(tree, data);
+        val = (op == GREATER) ? _GREATER(val, val2) : _LOWER(val, val2);
+    }
+    return val;
+}
+
 Node *GetE(Forest *tree, Flex *data)
 {
     Node *val = GetT(tree, data);
-    while(_ISLEXADD || _ISLEXSUB) {
-        int op = data->lex_list[data->lex_p]->type;
-        data->lex_p++;
+    while (_ISLEXADD || _ISLEXSUB) {
+
+        int op = TOKEN->type;
+        SHIFT;
 
         Node *val2 = GetT(tree, data);
         val = (op == OP_ADD) ? _ADD(val, val2) : _SUB(val, val2);
@@ -164,8 +235,10 @@ Node *GetT(Forest *tree, Flex *data)
 {
     Node *val = GetQ(tree, data);
     while(_ISLEXMUL || _ISLEXDIV) {
-        int op = data->lex_list[data->lex_p]->type;
-        data->lex_p++;
+    
+        int op = TOKEN->type;
+        SHIFT;
+
         Node *val2 = GetQ(tree, data);
         val = (op == OP_MUL) ? _MUL(val, val2) : _DIV(val, val2);
     }
@@ -178,6 +251,7 @@ Node *GetQ(Forest *tree, Flex *data)
     Node *val = NULL;
     if (_ISLEXSQR) {
         val = GetSQRT(tree, data);
+
         return val;
     }
     val = GetP(tree, data);
@@ -189,12 +263,15 @@ Node *GetSQRT(Forest *tree, Flex *data)
     GONDON(tree)
     Node *val = NULL;
     if (_ISLEXSQR) {
-        data->lex_p++;
+        SHIFT;
+
         GONDON(_ISLEXLBRACK)
-        data->lex_p++;
+        SHIFT;
+
         val = _SQR(GetE(tree, data), NULL);
         GONDON(_ISLEXRBRACK)
-        data->lex_p++;
+        SHIFT;
+
         return val;
     }
     GONDON(false)
@@ -204,16 +281,18 @@ Node *GetP(Forest *tree, Flex *data)
 {
     Node *val = NULL;
     if (_ISLEXLBRACK) {
-        data->lex_p++;
+        SHIFT;
+
         val = GetE(tree, data);
         GONDON(_ISLEXRBRACK)
-        data->lex_p++;
+        SHIFT;
+
         return val;
     }
     if (_ISLEXVAR)
-        return _VAR(data->lex_list[data->lex_p++]->value.name);
+        return _VAR(data->lex_list[SHIFT]->value.name);
     if (_ISLEXNUM)
-        return _NUM(data->lex_list[data->lex_p++]->value.number);
+        return _NUM(data->lex_list[SHIFT]->value.number);
 
     return val;
 }
@@ -259,7 +338,7 @@ void CountTree(Forest *tree, Node *node)
     // return _NUM(val);
     // while ('0' <= data->buffer[data->lex_p] && data->buffer[data->lex_p] <= '9') {
         // val = val * 10 + data->buffer[data->lex_p] - '0';
-        // data->lex_p++;
+        // SHIFT;
     // }
     // return _NUM(val);
 // }
@@ -270,7 +349,7 @@ void CountTree(Forest *tree, Node *node)
     // Node *val = GetF(tree, data);
     // while (data->buffer[data->lex_p] == '^') {
         // int op = data->lex_p;
-        // data->lex_p++;
+        // SHIFT;
         // Node *val2 = GetF(tree, data);
         // val = _POW(val, val2);
     // }
@@ -291,11 +370,11 @@ void CountTree(Forest *tree, Node *node)
     // 
     // data->lex_p += offset;
     // if (data->buffer[data->lex_p] == '(') {
-        // data->lex_p++;
+        // SHIFT;
         // val = GetE(tree, data);
         // if (data->buffer[data->lex_p] != ')')
             // SyntaxError(data);
-        // data->lex_p++;
+        // SHIFT;
     // }
     // else {
         // SyntaxError(data);

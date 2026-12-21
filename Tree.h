@@ -35,6 +35,7 @@ enum NType {
     VAR,
     IF,
     ELSE,
+    WHILE,
     LBRACK,
     RBRACK,
     LBODY,
@@ -44,9 +45,12 @@ enum NType {
     OP_SUB,
     OP_MUL,
     OP_DIV,
+    GREATER,
+    LOWER,
     END,
     GET,
     SQR,
+    OUTPUT,
 };
 
 union NValue {

@@ -383,16 +383,16 @@ void NodePrintGrViz(Forest *tree, Node *node, FILE *graph_file)
 
     switch (node->type) {
         case NUM:
-            fprintf(graph_file, "[fillcolor = darkorange; label = \"%lg\"];", node->value.number);
+            fprintf(graph_file, "[fillcolor = darkorange; label = \"%lg\"];\n", node->value.number);
             break;
         case OP:
-            fprintf(graph_file, "[fillcolor = orchid; label = \"%s\"];", node->value.name);
+            fprintf(graph_file, "[fillcolor = orchid; label = \"%s\"];\n", node->value.name);
             break;
         case VAR:
-            fprintf(graph_file, "[fillcolor = turquoise; label = \"%s\"];", node->value.name);
+            fprintf(graph_file, "[fillcolor = turquoise; label = \"%s\"];\n", node->value.name);
             break;
         default: 
-            fprintf(graph_file, "[fillcolor = white; label = \"%s\"];", node->value.name);
+            fprintf(graph_file, "[fillcolor = white; label = \"%s\"];\n", node->value.name);
             break;
     }
     // fprintf(graph_file, " | {%s | %s}}\"];\n",

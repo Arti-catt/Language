@@ -1,7 +1,7 @@
 #include "Library.h"
 
 #define NUMBER_COMMANDS 24
-#define NUMBER_REGISTERS 4
+#define NUMBER_REGISTERS 8
 
 typedef double ParType;
 
@@ -43,4 +43,8 @@ enum Registers {    // FIXME Мало регистров
     BX,
     CX,
     DX,
+    EX,
+    FX,
+    GX,
+    HX,
 };
